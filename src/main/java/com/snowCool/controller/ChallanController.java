@@ -2,6 +2,9 @@ package com.snowCool.controller;
 
 import com.snowCool.dto.ChallanDTO;
 import com.snowCool.service.ChallanService;
+
+import jakarta.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -10,7 +13,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.snowCool.config.JwtUtil;
 
 @RestController
-@RequestMapping("/api/challans")
+@RequestMapping("/api/v1/challans")
 public class ChallanController {
     @Autowired
     private ChallanService challanService;
@@ -32,8 +35,11 @@ public class ChallanController {
     }
 
     @PostMapping("/create")
-    public ChallanDTO createChallan(@RequestBody ChallanDTO challanDTO,
+    public ChallanDTO createChallan(@Valid @RequestBody ChallanDTO challanDTO,
                                     @RequestHeader(value = "Authorization", required = false) String authHeader) {
+    	
+    	System.out.println(challanDTO);
+    	
         String role = extractRole(authHeader);
         if (!"ADMIN".equalsIgnoreCase(role)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access denied: only ADMIN can create challans");

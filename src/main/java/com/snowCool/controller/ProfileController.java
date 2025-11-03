@@ -35,7 +35,7 @@ import java.util.stream.Collectors;
 import java.util.HashMap;
 
 @RestController
-@RequestMapping("/api/profiles")
+@RequestMapping("/api/v1/profiles")
 public class ProfileController {
     @Autowired
     private ProfileService profileService;

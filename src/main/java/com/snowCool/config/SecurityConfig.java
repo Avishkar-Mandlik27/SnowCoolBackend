@@ -30,7 +30,7 @@ public class SecurityConfig {
             }))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers("/api/v1/auth/**", "/api/v1/goods/**", "/api/customers/**", "/api/challans/**", "/api/profiles/**", "/api/settings/**").permitAll()
+                .requestMatchers("/api/v1/auth/**", "/api/v1/goods/**", "/api/v1/customers/**", "/api/v1/challans/**", "/api/v1/profiles/**", "/api/v1/settings/**").permitAll()
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .anyRequest().authenticated()
             )

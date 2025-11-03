@@ -1,12 +1,17 @@
 package com.snowCool.dto;
 
 public class CustomerDTO {
-    private String name;
+	
+	private int id;
+	private String name;
     private String address;
     private String contactNumber;
     private String email;
 
     // Getters and setters
+    public int getId() {return id;}
+  	public void setId(int id) {this.id = id;}
+  	
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
 

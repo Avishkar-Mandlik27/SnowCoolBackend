@@ -13,7 +13,7 @@ import com.snowCool.config.JwtUtil;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/settings/users")
+@RequestMapping("/api/v1/settings/users")
 public class UserSettingsController {
 
     @Autowired

@@ -29,6 +29,7 @@ public class CustomerServiceImpl implements CustomerService {
 
     private CustomerDTO entityToDto(Customer c) {
         CustomerDTO dto = new CustomerDTO();
+        dto.setId(c.getId());      
         dto.setName(c.getName());
         dto.setAddress(c.getAddress());
         dto.setContactNumber(c.getContactNumber());

@@ -47,7 +47,9 @@ public class ChallanServiceImpl implements ChallanService {
         c.setVehicleNumber(dto.getVehicleNumber());
         c.setDriverName(dto.getDriverName());
         c.setTransporter(dto.getTransporter());
-        // map challan type: DTO now carries ChallanType enum
+        c.setCustomerPhoneNo(dto.getContactNumber());
+        c.setDriverNumber(dto.getDriverNumber());
+        c.setDate(dto.getDate()); // map challan type: DTO now carries ChallanType enum
         if (dto.getChallanType() != null) {
             c.setChallanType(dto.getChallanType());
         } else {
